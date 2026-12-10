@@ -167,6 +167,22 @@ See the "Grid File Formats" section in the reference manual for a more in-depth 
      The value filled into a new location is the average of its already filled neighbors' values. The process of filling unmapped
      neighbors from mapped neighbors is repeated a user specified number of times (levels).
 
+### <a name="regridstatus-900"/> Status of Regridding Methods (covers release 9.0.0)
+
+Changes compared to previous releases are indicated by a purple border
+in the status tables below. The only change with this release is the addition
+of the binning regridding method.
+
+#### Online (integrated) Regridding
+![Online Regridding Status](/assets/images/RegridStatusIntegrated_9_0_0.png)
+
+#### Offline Regridding
+![Offline Regridding Status](/assets/images/RegridStatusOffline_9_0_0.png)
+
+#### Regridding Options Status
+![Regridding Options Status](/assets/images/RegridStatusOptions_9_0_0.png)
+
+
 ### <a name="regridstatus-891"/> <a name="regridstatus-890"/> <a name="regridstatus-881"/><a name="regridstatus-880"/><a name="regridstatus-870"/><a name="regridstatus-861"/> Status of Regridding Methods (covers releases 8.6.1/8.7.0/8.8.0/8.8.1/8.9.0/8.9.1)
 
 There was no change in this release compared to 8.6.0.
