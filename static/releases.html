@@ -128,6 +128,116 @@ missing or have formatting errors.
 </td>
 </tr>
 
+<!--ESMF_9_0_0-->
+<tr valign="top">
+<td ><a name="9_0_0"></a>
+<a href="https://github.com/esmf-org/esmf/releases/tag/v9.0.0">
+v9.0.0</a>
+<br>
+<br>
+Reference Manual for Fortran<br>
+<a href="/docs/release/ESMF_9_0_0/ESMF_refdoc/">(html)</a>
+<a href="/docs/release/ESMF_9_0_0/ESMF_refdoc.pdf">(pdf)</a>
+<br><br>
+Reference Manual for C<br>
+<a href="/docs/release/ESMF_9_0_0/ESMC_crefdoc/">(html)</a>
+<a href="/docs/release/ESMF_9_0_0/ESMC_crefdoc.pdf">(pdf)</a>
+<br><br>
+User's Guide<br>
+<a href="/docs/release/ESMF_9_0_0/ESMF_usrdoc/">(html)</a>
+<a href="/docs/release/ESMF_9_0_0/ESMF_usrdoc.pdf">(pdf)</a>
+<br><br>
+NUOPC Layer Reference Manual<br>
+<a href="/docs/release/ESMF_9_0_0/NUOPC_refdoc/">(html)</a>
+<a href="/docs/release/ESMF_9_0_0/NUOPC_refdoc.pdf">(pdf)</a>
+<br><br>
+Building a NUOPC Model Manual<br>
+<a href="/docs/release/ESMF_9_0_0/NUOPC_howtodoc/">(html)</a>
+<a href="/docs/release/ESMF_9_0_0/NUOPC_howtodoc.pdf">(pdf)</a>
+<br><br>
+ESMPy Documentation <br>
+<a href="/esmpy_doc/release/ESMF_9_0_0/html">(html)</a>
+<a href="/esmpy_doc/release/ESMF_9_0_0/ESMPy.pdf">(pdf)</a>
+<br><br>
+<a href="https://earthsystemmodeling.org/regrid/#regridstatus-900">Regridding Status</a>
+<br><br>
+<a href="/release/platforms_9_0_0">Supported Platforms</a>
+<br><br>
+<a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/API-890-900.pdf">API Changes since v8.9.0</a>
+<br><br>
+<a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_Testing_Metrics.html">API Test Coverage</a>
+
+</td>
+
+<td>12/22/26</td>
+
+<td>
+
+<ul>
+    <li><strong>Important: This major release contains changes that are NOT fully backward compatible with ESMF 8.9.x; some <a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/API-890-900.pdf">APIs have changed</a> and roundoff level bit-for-bit differences ARE expected.</strong>Users upgrading from 8.9.x should review the <a href="https://github.com/esmf-org/esmf/releases#release-v9.0.0">Bit-for-Bit and Backward Incompatible Change Notes for ESMF 9.0.0 on GitHub</a> before upgrading.</li>
+    <li>No changes that affect the status of existing regridding methods were made to the <a href="https://earthsystemmodeling.org/docs/release/latest/ESMF_usrdoc/node15.html#glos:RegridWeightGenerationMethodsAndApplications">ESMF regrid weight generation methods and applications</a>. However, a new regrid method was added and several weight calculation fixes were made (see Bit-for-Bit Changes above). The tables summarizing the <a href="https://earthsystemmodeling.org/regrid/#regridstatus-900">ESMF regridding status</a> were extended to cover the new binning method. </li>
+    <li>All of the fixes and improvements released with patch <a href="https://github.com/esmf-org/esmf/releases/tag/v8.9.1">8.9.1</a> are included in release 9.0.0.</li>
+    <li>A new binning regrid method was added. The binning method allows a user to sum data located on scattered source points (e.g. volcano emissions) into the destination cells where they are located.  The new method  is available through <a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node5.html#SECTION050367100000000000000">ESMF_FieldRegridStore()</a>, ESMPy, and the <a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node3.html#SECTION03020000000000000000">ESMF_RegridWeightGen</a> application.</li>
+    <li>Support for Mesh edges was added. Edges can be added with the new <a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node5.html#SECTION050104400000000000000">ESMF_MeshAddEdges()</a> method and queried through <a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node5.html#SECTION0501041800000000000000">ESMF_MeshGet()</a>. Queries cover edge IDs, edge coordinates, the number of owned edges, and the edge DistGrid. Fields can be created on Mesh edges. Note that Mesh edge information is currently not transferred when a Mesh is moved to a new distribution.</li>
+    <li><a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node5.html#SECTION0501041800000000000000">ESMF_MeshGet()</a> can now return element IDs, element coordinates, element masks, element types, element connectivity, and element areas for Meshes containing elements with more than four sides.  Note that this functionality currently doesn’t work when a Mesh is moved to a new distribution.</li>
+    <li>Meshes can now be created from ESMFMesh and UGRID files when the number of PETs is greater than the number of elements.</li>
+    <li><a href="https://earthsystemmodeling.org/docs/nightly/develop/ESMF_refdoc/node5.html#SECTION050142600000000000000">Dynamic masking</a> was extended to add a set of predefined dynamic masking procedures. These procedures allow the user to do a common set of dynamic masking tasks without having to write their own.</li>
+    <li>Predefined dynamic masking is now available through the ESMPy, Fortran, and C APIs.</li>
+    <li>Implemented the <a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node2.html#SECTION02063200000000000000">ESMF_NamedAliasGet()</a> method which allows identification of named aliases of the same object by integer id.</li>
+    <li><a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node6.html#SECTION0601061700000000000000">ESMF_HConfigCreateAt()</a> was extended with a keyStringList argument for convenient access to entries inside nested maps. A foundFlag argument was also added so that a missing entry can be queried without triggering an error.</li>
+    <li><a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node4.html#SECTION04077900000000000000">ESMF_StateGet()</a> now supports path-style names for nested States when querying the item type. </li>
+    <li>A repeatCountStart argument was added to <a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node6.html#SECTION06075500000000000000">ESMF_ClockCreate()</a> to allow the user to set the initial value of the repeat counter.</li>
+    <li>An isAbsolute argument was added to <a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node6.html#SECTION060641600000000000000">ESMF_TimeIntervalGet()</a> to indicate whether an interval refers to a specific period of time rather than a duration.</li>
+    <li>Public abstract interfaces are now provided for user-supplied GridComp and CplComp callback routines. This allows user code to declare routines with strict interface checking and pass or store procedure pointers with the appropriate interface declaration.</li>
+    <li>ESMF now generates a standard CMake package configuration (ESMFConfig.cmake and ESMFConfigVersion.cmake) during the build and installs it with make install. ESMX now leverages the CMake Config mode. The FindESMF.cmake is still maintained and now keeps link options separate from libraries and provides the interface link libraries as native CMake lists.</li>
+    <li>Compiler and platform support was extended. New or revived build configurations are Darwin.llvm.default, Darwin.nag.default (with GNU C/C++), and Darwin.nagclang.default. Specific Fortran flags were added for LLVM Flang. The Intel configurations and documentation were updated for the LLVM-based Intel compilers. Workarounds were added for issues with the LLVM Flang, AOCC, NVHPC, NAG, and CCE compilers.</li>
+    <li><a href="https://github.com/esmf-org/esmf/tree/v9.0.0/src/addon/ESMX">ESMX</a> received several improvements:
+        <ul>
+            <li>ESMX_Driver now supports all of the standard NUOPC component options, including resource control and stdout/stderr redirection.</li>
+            <li>Sanitizer build options are easier to access.</li>
+            <li>A build_args option is available for components included through CMake add_subdirectory().</li>
+            <li>The ESMX_Data component was rewritten (see <a href="https://github.com/esmf-org/esmf/releases#release">Overview and Backward Incompatible Changes section in Release 9.0.0 </a>). It now supports multiple geometries, arithmetic expressions for field initialization and update, data validation, configurable outputs, and per-field time stamps. An ESMX_Data instance can be placed at different levels of the runSequence.</li>
+        </ul>
+    </li>
+    <li>A CONTRIBUTING guide and ESMF Dev Containers were added to the repository.</li>
+</ul>
+
+<p>
+    <strong>Bug Fixes:</strong>
+</p>
+
+<ul>
+    <li>Fixed an issue in HConfig where checking IsDefined for a key that does not exist caused later IsDefined checks to give wrong results.</li>
+    <li>Fixed problems with creating and destroying components repeatedly. This includes a memory leak in the garbageFull mode.</li>
+    <li>Improved the reliability of reading mesh files where the data for different pieces of the Mesh information are not well aligned.</li>
+    <li>Custom MPI datatypes are now correctly freed when ESMF finalizes its virtual machine (VM).</li>
+    <li>Fixed accesses to empty std::vector objects that GCC 15 detected as errors when building in debug mode.</li>
+    <li>Fixed a runtime error with LLVM Flang when deallocating Fortran pointer components of ESMF objects that are passed through the C++ layer.</li>
+    <li>Fixed <a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node5.html#SECTION0501041800000000000000">ESMF_MeshGet()</a> output of non-local element information.</li>
+    <li>Fixed an issue where a Mesh element with runs of corners that approached 180 degrees could be triangulated to a degenerate state resulting in an error. This has been fixed so that now the triangulation does its best to avoid degenerate triangles.</li>
+    <li>The <a href="https://earthsystemmodeling.org/docs/release/ESMF_9_0_0/ESMF_refdoc/node3.html#SECTION03020000000000000000">ESMF_RegridWeightGen</a> application now applies masks at the correct location (element instead of node) when doing bilinear regridding on cell centers.</li>
+    <li>ESMF no longer links against the OpenMPI mpi_cxx library. The MPI C++ bindings have long been deprecated and are not used by ESMF. </li>
+
+</ul>
+
+
+</td>
+
+<td>
+<ul>
+
+<li>Same as 8.9.1, with the following additions:
+<ul>
+    <li>The automatic random-data initialization of source fields in NUOPC_Connector is disabled in this release. As a result, source fields that are not initialized can cause floating point exceptions (FPEs) when FPE trapping is enabled. To accommodate this, FPE trapping was turned off in the default ESMX debug flags for the GNU, Intel, and NAG compilers. See the "Data Initialization" section of the NUOPC Reference Manual for guidance.</li>
+    <li>When ESMF is linked against an external installation of yaml-cpp, support for YAML merge keys may not be available.</li>
+    <li>The vocabulary check for top-level keys in esmxRun.yaml is implemented but currently disabled.</li>
+</ul>
+
+</li>
+
+</ul>
+</td>
+</tr>
 
 <!--ESMF_8_9_1-->
 <tr valign="top">
